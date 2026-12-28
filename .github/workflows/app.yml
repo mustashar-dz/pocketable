@@ -1,0 +1,34 @@
+# Slower than the tests: creates both lab apps, then checks the types and bundles them for iOS and Android.
+name: app
+on:
+  workflow_dispatch:
+  push:
+    paths: ['skills/pocketable/template/**', 'skills/pocketable/scripts/**', '.github/workflows/app.yml']
+permissions:
+  contents: read
+jobs:
+  app:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        include:
+          - { flag: '', port: 4020 }
+          - { flag: '--arabic', port: 4021 }
+    env:
+      EXPO_NO_TELEMETRY: 1
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: |
+          node lab/server.mjs ${{ matrix.flag }} &
+          sleep 2
+          node cli/pocketable.mjs inspect http://localhost:${{ matrix.port }} --out ${{ runner.temp }}/blueprint.json
+          node cli/pocketable.mjs create ${{ runner.temp }}/blueprint.json ${{ runner.temp }}/app
+      - run: npm install --no-audit --no-fund
+        working-directory: ${{ runner.temp }}/app
+      - run: npx tsc --noEmit
+        working-directory: ${{ runner.temp }}/app
+      - run: npx expo export --platform ios --platform android
+        working-directory: ${{ runner.temp }}/app
