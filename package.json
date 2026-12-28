@@ -1,0 +1,14 @@
+{
+  "name": "pocketable",
+  "version": "1.0.0",
+  "description": "Turn a website you own into a real iPhone and Android app with React Native and Expo",
+  "type": "module",
+  "bin": { "pocketable": "cli/pocketable.mjs" },
+  "files": ["cli", "skills", "lab"],
+  "scripts": { "test": "node --test tests/*.test.mjs" },
+  "engines": { "node": ">=20" },
+  "keywords": ["website-to-app", "mobile-app", "react-native", "expo", "ios", "android", "app-store", "google-play", "json-ld", "rtl", "claude", "agent-skills"],
+  "repository": "github:mustashar-dz/pocketable",
+  "author": "Mustashar (https://mustashar.org)",
+  "license": "MIT"
+}
