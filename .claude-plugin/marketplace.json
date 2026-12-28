@@ -1,0 +1,6 @@
+{
+  "name": "mustashar-pocketable",
+  "description": "Pocketable, from Mustashar",
+  "owner": { "name": "Mustashar", "url": "https://mustashar.org" },
+  "plugins": [{ "name": "pocketable", "source": "./", "description": "Turn a website you own into a real iPhone and Android app" }]
+}

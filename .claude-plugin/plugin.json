@@ -1,0 +1,9 @@
+{
+  "name": "pocketable",
+  "version": "1.0.0",
+  "description": "Turn a website you own into a real iPhone and Android app: a React Native (Expo) app with native screens, search, saved items and an offline copy",
+  "author": { "name": "Mustashar", "url": "https://mustashar.org" },
+  "homepage": "https://github.com/mustashar-dz/pocketable",
+  "license": "MIT",
+  "keywords": ["mobile-app", "react-native", "expo", "ios", "android", "app-store", "google-play", "website-to-app"]
+}
